@@ -388,9 +388,9 @@ class Seesaw:
         """Read the temperature"""
         buf = bytearray(4)
         self.read(_STATUS_BASE, _STATUS_TEMP, buf, 0.005)
-        buf[0] &= 0x3F
-        ret = struct.unpack(">I", buf)[0]
-        return 0.00001525878 * ret
+        # Decode signed 16.16 in halves to support builds without long integers.
+        whole, fraction = struct.unpack(">hH", buf)
+        return whole + fraction / 65536.0
 
     def set_pwm_freq(self, pin, freq):
         """Set the PWM frequency of a pin by number"""
