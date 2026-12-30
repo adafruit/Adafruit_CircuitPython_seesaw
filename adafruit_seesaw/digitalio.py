@@ -39,6 +39,8 @@ class DigitalIO:
         """Switch the pin to output mode"""
         self._seesaw.pin_mode(self._pin, self._seesaw.OUTPUT)
         self._seesaw.digital_write(self._pin, value)
+        self._direction = digitalio.Direction.OUTPUT
+        self._value = value
         self._drive_mode = drive_mode
         self._pull = None
 
@@ -50,6 +52,7 @@ class DigitalIO:
             self._seesaw.pin_mode(self._pin, self._seesaw.INPUT_PULLUP)
         else:
             self._seesaw.pin_mode(self._pin, self._seesaw.INPUT)
+        self._direction = digitalio.Direction.INPUT
         self._pull = pull
 
     @property
